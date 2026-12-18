@@ -12,9 +12,10 @@ services:
       - --config.file=/etc/prometheus/prometheus.yml
       - --storage.tsdb.path=/prometheus
       - --storage.tsdb.retention.time=30d
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     networks:
       - monitoring
-      - pod2_dev
 
   grafana:
     container_name: monitoring_grafana
@@ -42,5 +43,3 @@ volumes:
 
 networks:
   monitoring:
-  pod2_dev:
-    external: true
